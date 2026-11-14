@@ -667,6 +667,48 @@ img,video{display:block;max-width:100%}
   flex:none;
 }
 
+/* Collapsible baseline row under each real-robot task */
+.real-baseline{
+  grid-column:1 / -1;
+  margin:2px 0;
+}
+.real-baseline summary{
+  list-style:none;
+  cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--oat-muted);
+  padding:8px 12px;
+  border:1px solid var(--oat-line);
+  border-radius:var(--radius-img);
+  background:var(--oat-soft);
+  transition:color .2s ease,border-color .2s ease;
+  user-select:none;
+}
+.real-baseline summary::-webkit-details-marker{display:none}
+.real-baseline summary::before{
+  content:"";
+  width:0;height:0;flex:none;
+  border-left:5px solid currentColor;
+  border-top:4px solid transparent;
+  border-bottom:4px solid transparent;
+  transition:transform .2s ease;
+}
+.real-baseline[open] summary::before{transform:rotate(90deg)}
+.real-baseline summary:hover{
+  color:var(--oat-accent);
+  border-color:var(--oat-accent);
+}
+.real-baseline-videos{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:10px;
+}
+.real-baseline-videos video{
+  width:100%;border-radius:var(--radius-img);
+  display:block;
+}
+
 /* Experiment video grid */
 .exp-video-grid{
   display:flex;flex-direction:column;
@@ -901,6 +943,7 @@ mjx-container{overflow-x:auto;overflow-y:hidden}
   .il-compare-pair{grid-template-columns:1fr;gap:12px}
   .real-compare{grid-template-columns:1fr}
   .real-video-grid{grid-template-columns:repeat(2,1fr)}
+  .real-baseline-videos{grid-template-columns:repeat(2,1fr)}
   .il-compare-videos + .il-compare-videos{
     border-left:0;padding-left:0;
     border-top:2px solid var(--oat-line);padding-top:12px;
